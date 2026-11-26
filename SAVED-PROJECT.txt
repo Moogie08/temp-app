@@ -1,0 +1,20 @@
+PCC Project Development of Website
+
+Saved: 2026-10-21T12:07:44-10:00
+Source: /Users/munkhtsetsegaltanzul/PCC Project/platform-data-dataplayground
+Source version: 186f8a3
+Website: https://pccaianalyst.vercel.app
+
+This folder contains the current website source code, settings components,
+PCC analysis suggestions, images, and dependency lockfile.
+Local environment configuration is included in .env.local if present.
+
+To run this saved copy:
+1. Open Terminal.
+2. Run: cd "/Users/munkhtsetsegaltanzul/PCC Project/PCC Project Development of Website"
+3. First time only, run: npm install
+4. Run: npm run dev
+5. Open: http://localhost:3001
+
+Generated build files and installed dependencies are recreated by npm.
+The original development folder remains available at the source path above.

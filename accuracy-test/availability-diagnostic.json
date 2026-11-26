@@ -1,0 +1,27 @@
+{
+  "at": "2026-10-22T00:09:14.014Z",
+  "note": "Connectivity probes only, not accuracy results; no fallback used for benchmark.",
+  "models": [
+    {
+      "requestedModel": "gemini-3.5-flash",
+      "status": 200,
+      "modelVersion": "gemini-3.6-flash",
+      "finishReason": "STOP",
+      "durationMs": 1279
+    },
+    {
+      "requestedModel": "gemini-3.6-flash",
+      "status": 200,
+      "modelVersion": "gemini-3.6-flash",
+      "finishReason": "STOP",
+      "durationMs": 1355
+    },
+    {
+      "requestedModel": "gemini-flash-lite-latest",
+      "status": 200,
+      "modelVersion": "gemini-3.5-flash-lite",
+      "finishReason": "STOP",
+      "durationMs": 574
+    }
+  ]
+}

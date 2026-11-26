@@ -1,0 +1,74 @@
+PCC fake-data Gemini accuracy benchmark
+
+Open accuracy-report.html for the results, or accuracy-results.csv in Excel.
+
+This is a standalone test. It does not modify the live website, replace its
+data sources, or prove the accuracy of Gemini 3.5 Flash. Analysis requests to
+that model failed with HTTP 503. The existing website fallback was measured
+separately and reported gemini-3.5-flash-lite as its actual model version.
+
+Inputs and reference calculations:
+- pcc-fake-dataset.xlsx: copy of the workbook provided by the user.
+- workbook-data.json: extracted values, including cached formula results.
+- extract-workbook.cjs: reproducible ExcelJS extraction, preserving null cells.
+- calculate-reference.py: independent Python Decimal reference calculations.
+- reference-answers.json: 24 expectations, formulas, and data-quality notes.
+
+Recorded observations:
+- gemini-results.json: initial primary run, six failed analysis requests.
+- diagnostic-batch.json: additional alias retry, also unavailable.
+- replacement-diagnostic.json: direct Gemini 3.6 data-analysis request, unavailable.
+- availability-diagnostic.json: small connectivity probes, not accuracy evidence.
+- fallback-results.json: 24 checks answered by the website's fallback model.
+- accuracy-report.html / accuracy-results.csv: readable result comparisons.
+
+Reproduce the reference data:
+1. From the parent website folder, install dependencies with npm install.
+2. Run: node accuracy-test/extract-workbook.cjs
+3. Run: python3 accuracy-test/calculate-reference.py
+
+Re-run the primary benchmark from the parent website folder:
+node --env-file=.env.local accuracy-test/run-benchmark.mjs
+
+The script uses GEMINI_API_KEY privately from the environment; it never writes
+the key to prompts, result files, or output. Running it uses API quota and may
+incur the provider's normal charges. Responses may vary on subsequent runs.
+
+The script currently defaults to 4096 max output tokens, matching the app.
+The initial six primary requests and alias retry used 8192. Reproduce that cap
+with PCC_BENCHMARK_MAX_OUTPUT=8192 in the command environment.
+
+To compare the fallback without changing the website's model configuration:
+PCC_BENCHMARK_MODEL=gemini-flash-lite-latest PCC_BENCHMARK_OUTPUT=fallback-results.json node --env-file=.env.local accuracy-test/run-benchmark.mjs
+
+Optional single-group diagnostic:
+PCC_BENCHMARK_GROUP='Daily totals' PCC_BENCHMARK_OUTPUT=diagnostic-batch.json node --env-file=.env.local accuracy-test/run-benchmark.mjs
+
+Generate the HTML and CSV from the saved results:
+python3 accuracy-test/make-report.py
+
+Use distinct PCC_BENCHMARK_OUTPUT filenames to preserve prior runs. Reference
+answers are never supplied to Gemini; only IDs, questions, and raw tables go
+into the prompt. The executive summary is withheld from model input.
+
+The score checks required structured values and labels. Null answers are
+required for unavailable information; explanations are saved for human review.
+This is a small, one-run benchmark with four correlated checks per request.
+It is not a statistical reliability estimate and does not test chart rendering.
+
+Additional model trials:
+- argon-results.json: Gemini 4 Argon returned HTTP 429, zero free-tier quota.
+- pro-results.json: Gemini 3.1 Pro returned HTTP 429, zero free-tier quota.
+- flash-38-results.json: Gemini 3.8 Flash timed out after 60 seconds.
+These are access/availability outcomes, not arithmetic accuracy scores. The
+website configuration was not changed by these comparison trials. Enabling
+paid API quota requires the account owner to configure billing in AI Studio:
+https://ai.google.dev/gemini-api/docs/billing
+
+Gemini 3.8 Flash retry:
+- flash-38-retry-results.json: HTTP 429, free-tier daily request limit 20.
+  The quota was exhausted, so no new accuracy answers were generated.
+- Gemini 3.8 Flash is now prepared in the local website configuration.
+  The live production model remains unchanged until the benchmark can run.
+- Daily request allowance resets at midnight Pacific; on October 21, 2026,
+  this is 9:00 p.m. in Hawaii. No automatic future run has been scheduled.

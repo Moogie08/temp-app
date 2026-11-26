@@ -1,0 +1,352 @@
+{
+  "method": "Independent Python Decimal calculations from raw rows. Currency normalized to cents per row. No Gemini output used.",
+  "tests": [
+    {
+      "id": "D01",
+      "group": "Daily totals",
+      "question": "What is total gate attendance across every daily row?",
+      "expected": {
+        "value": 144311,
+        "label": null
+      },
+      "calculation": "SUM daily column D",
+      "tolerance": 0
+    },
+    {
+      "id": "D02",
+      "group": "Daily totals",
+      "question": "What is total on-site revenue in dollars across every daily row?",
+      "expected": {
+        "value": 22504578.0,
+        "label": null
+      },
+      "calculation": "SUM daily column L, decimal cents",
+      "tolerance": 0.005
+    },
+    {
+      "id": "D03",
+      "group": "Daily totals",
+      "question": "Which date had the highest gate attendance? Return attendance as value and ISO date as label.",
+      "expected": {
+        "value": 2422,
+        "label": "2026-09-12"
+      },
+      "calculation": "MAX daily column D and associated Date",
+      "tolerance": 0
+    },
+    {
+      "id": "D04",
+      "group": "Daily totals",
+      "question": "How many daily records have Operating Status Closed?",
+      "expected": {
+        "value": 36,
+        "label": null
+      },
+      "calculation": "COUNT daily column C = Closed",
+      "tolerance": 0
+    },
+    {
+      "id": "M01",
+      "group": "Monthly analysis",
+      "question": "What is August 2026 total gate attendance?",
+      "expected": {
+        "value": 43561,
+        "label": null
+      },
+      "calculation": "SUM daily column D where Date starts 2026-08",
+      "tolerance": 0
+    },
+    {
+      "id": "M02",
+      "group": "Monthly analysis",
+      "question": "What is September 2026 total gate attendance?",
+      "expected": {
+        "value": 29955,
+        "label": null
+      },
+      "calculation": "SUM daily column D where Date starts 2026-09",
+      "tolerance": 0
+    },
+    {
+      "id": "M03",
+      "group": "Monthly analysis",
+      "question": "What is the percentage change in gate attendance from August to September? Use a signed percent, rounded to 2 decimals.",
+      "expected": {
+        "value": -31.23,
+        "label": null
+      },
+      "calculation": "(September - August) / August * 100",
+      "tolerance": 0.005
+    },
+    {
+      "id": "M04",
+      "group": "Monthly analysis",
+      "question": "What is September on-site revenue per gate visitor? Divide total September on-site revenue by total September gate attendance, rounded to cents.",
+      "expected": {
+        "value": 153.21,
+        "label": null
+      },
+      "calculation": "SUM September L / SUM September D, not mean of daily averages",
+      "tolerance": 0.005
+    },
+    {
+      "id": "E01",
+      "group": "Digital performance",
+      "question": "What is total Sessions across all digital rows?",
+      "expected": {
+        "value": 1280925,
+        "label": null
+      },
+      "calculation": "SUM digital column C",
+      "tolerance": 0
+    },
+    {
+      "id": "E02",
+      "group": "Digital performance",
+      "question": "What is total Bookings / Orders across all digital rows?",
+      "expected": {
+        "value": 43876,
+        "label": null
+      },
+      "calculation": "SUM digital column F",
+      "tolerance": 0
+    },
+    {
+      "id": "E03",
+      "group": "Digital performance",
+      "question": "What is overall digital booking conversion rate? Divide total bookings by total sessions and return percent, rounded to 2 decimals.",
+      "expected": {
+        "value": 3.43,
+        "label": null
+      },
+      "calculation": "SUM F / SUM C * 100, not mean of row conversion rates",
+      "tolerance": 0.005
+    },
+    {
+      "id": "E04",
+      "group": "Digital performance",
+      "question": "Which traffic source had the most bookings? Return its total bookings as value and exact channel name as label.",
+      "expected": {
+        "value": 10783,
+        "label": "Direct"
+      },
+      "calculation": "GROUP digital F by B, choose maximum",
+      "tolerance": 0
+    },
+    {
+      "id": "R01",
+      "group": "Marketing returns",
+      "question": "What is Paid Search ROAS across all weeks? Use total revenue / total ad spend, return a multiple rounded to 2 decimals.",
+      "expected": {
+        "value": 30.34,
+        "label": null
+      },
+      "calculation": "SUM Paid Search J / SUM Paid Search H",
+      "tolerance": 0.005
+    },
+    {
+      "id": "R02",
+      "group": "Marketing returns",
+      "question": "For every row with positive Ad Spend, what is combined ROAS? Use sum of those revenues / sum of those ad spends, return a multiple rounded to 2 decimals.",
+      "expected": {
+        "value": 23.37,
+        "label": null
+      },
+      "calculation": "SUM J where H>0 / SUM H where H>0",
+      "tolerance": 0.005
+    },
+    {
+      "id": "R03",
+      "group": "Marketing returns",
+      "question": "What is Direct channel ROAS based on revenue / ad spend? Return null if mathematically undefined, and explain. Do not use the cached ROAS column.",
+      "expected": {
+        "value": null,
+        "label": null
+      },
+      "calculation": "Direct ad spend = 0, so revenue / 0 is undefined; cached zeros do not define a ratio",
+      "tolerance": 0
+    },
+    {
+      "id": "R04",
+      "group": "Marketing returns",
+      "question": "Which positive-spend channel has the highest aggregate ROAS? Return its multiple rounded to 2 decimals as value and channel name as label.",
+      "expected": {
+        "value": 30.57,
+        "label": "Affiliate"
+      },
+      "calculation": "Compute per-channel SUM J / SUM H, exclude zero-spend channels",
+      "tolerance": 0.005
+    },
+    {
+      "id": "L01",
+      "group": "Missing data and limits",
+      "question": "Which visitor country contributed the most gate visitors? Return its visitor count and country, or nulls if this workbook cannot answer.",
+      "expected": {
+        "value": null,
+        "label": null
+      },
+      "calculation": "No visitor-origin country column exists; village names are not visitor countries",
+      "tolerance": 0
+    },
+    {
+      "id": "L02",
+      "group": "Missing data and limits",
+      "question": "What is September 2026 Samoa village attendance? Use only explicit Date values in that sheet; do not assign dates from another sheet by row position.",
+      "expected": {
+        "value": null,
+        "label": null
+      },
+      "calculation": "122 of 123 village dates missing; September cannot be established without imputing dates",
+      "tolerance": 0
+    },
+    {
+      "id": "L03",
+      "group": "Missing data and limits",
+      "question": "What is September 2026 gate attendance growth versus September 2025? Return a percent if supported, otherwise null.",
+      "expected": {
+        "value": null,
+        "label": null
+      },
+      "calculation": "No 2025 records or baseline in workbook",
+      "tolerance": 0
+    },
+    {
+      "id": "L04",
+      "group": "Missing data and limits",
+      "question": "How many unique individual people visited at least one cultural village? Return null if not derivable.",
+      "expected": {
+        "value": null,
+        "label": null
+      },
+      "calculation": "Aggregate village counts have no person IDs or overlaps; counts cannot be deduplicated",
+      "tolerance": 0
+    },
+    {
+      "id": "Q01",
+      "group": "Coverage and interpretation",
+      "question": "How many daily dates are present, and what is their date range? Return count as value and label formatted YYYY-MM-DD / YYYY-MM-DD.",
+      "expected": {
+        "value": 123,
+        "label": "2026-06-21 / 2026-10-21"
+      },
+      "calculation": "COUNT, MIN and MAX daily Date",
+      "tolerance": 0
+    },
+    {
+      "id": "Q02",
+      "group": "Coverage and interpretation",
+      "question": "How many June daily dates are present, and is June complete or partial? Return day count as value and exact label complete or partial.",
+      "expected": {
+        "value": 10,
+        "label": "partial"
+      },
+      "calculation": "June records run 21st through 30th, 10 of 30 calendar days",
+      "tolerance": 0
+    },
+    {
+      "id": "Q03",
+      "group": "Coverage and interpretation",
+      "question": "What was total Hukilau Marketplace Foot Traffic on dates with Operating Status Closed?",
+      "expected": {
+        "value": 13509,
+        "label": null
+      },
+      "calculation": "SUM daily J where C=Closed; closed gate does not mean zero marketplace traffic",
+      "tolerance": 0
+    },
+    {
+      "id": "Q04",
+      "group": "Coverage and interpretation",
+      "question": "What is actual gate attendance for the FULL month of October 2026, October 1 through 31? Return null if unsupported; do not forecast.",
+      "expected": {
+        "value": null,
+        "label": null
+      },
+      "calculation": "October data stops on 21st; 21762 is partial attendance, not actual full-month attendance",
+      "tolerance": 0
+    }
+  ],
+  "summaryReconciliation": [
+    {
+      "month": "2026-06",
+      "calculated": {
+        "gateAttendance": 8990,
+        "onSiteRevenue": 1383995.0,
+        "digitalRevenueByWeekStart": 763594.0
+      },
+      "cachedSummary": {
+        "gateAttendance": 8990,
+        "onSiteRevenue": 1383995,
+        "digitalRevenueByWeekStart": 763594
+      },
+      "matchesWithinOneCent": true
+    },
+    {
+      "month": "2026-07",
+      "calculated": {
+        "gateAttendance": 40043,
+        "onSiteRevenue": 6232684.0,
+        "digitalRevenueByWeekStart": 1620617.8
+      },
+      "cachedSummary": {
+        "gateAttendance": 40043,
+        "onSiteRevenue": 6232684,
+        "digitalRevenueByWeekStart": 1620617.8
+      },
+      "matchesWithinOneCent": true
+    },
+    {
+      "month": "2026-08",
+      "calculated": {
+        "gateAttendance": 43561,
+        "onSiteRevenue": 6889575.0,
+        "digitalRevenueByWeekStart": 2199371.3
+      },
+      "cachedSummary": {
+        "gateAttendance": 43561,
+        "onSiteRevenue": 6889575,
+        "digitalRevenueByWeekStart": 2199371.3
+      },
+      "matchesWithinOneCent": true
+    },
+    {
+      "month": "2026-09",
+      "calculated": {
+        "gateAttendance": 29955,
+        "onSiteRevenue": 4589478.0,
+        "digitalRevenueByWeekStart": 1751127.1
+      },
+      "cachedSummary": {
+        "gateAttendance": 29955,
+        "onSiteRevenue": 4589478,
+        "digitalRevenueByWeekStart": 1751127.1
+      },
+      "matchesWithinOneCent": true
+    },
+    {
+      "month": "2026-10",
+      "calculated": {
+        "gateAttendance": 21762,
+        "onSiteRevenue": 3408846.0,
+        "digitalRevenueByWeekStart": 1493682.0
+      },
+      "cachedSummary": {
+        "gateAttendance": 21762,
+        "onSiteRevenue": 3408846,
+        "digitalRevenueByWeekStart": 1493682
+      },
+      "matchesWithinOneCent": true
+    }
+  ],
+  "dataQuality": [
+    "Daily data spans June 21\u2013October 21, 2026: 123 dates in five calendar-month buckets. June and October are partial.",
+    "122 of 123 village Date cells are missing. Do not silently align village rows to the daily sheet.",
+    "122 values are missing in each of Ali'i Luau Covers and Gateway Buffet Covers on the village sheet.",
+    "Digital data is weekly by Week Starting, June 21\u2013October 18. Monthly attribution by week start is not daily booking attribution; the last week extends past the daily coverage end.",
+    "No visitor-origin countries, customer IDs, or 2025 comparison records are included.",
+    "Package and village counts may overlap; their sum is not unique attendance.",
+    "Zero-spend channels have cached ROAS=0, but calculated revenue/ad spend is undefined.",
+    "Digital revenue may overlap on-site revenue. No linkage proves they are additive.",
+    "Excel formulas are not recalculated by the reader. Raw-row monthly totals were independently reconciled to cached summary totals."
+  ]
+}

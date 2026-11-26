@@ -1,0 +1,6 @@
+# Local analysis notebooks and generated TypeScript caches are not app sources.
+**/*.ipynb
+**/.ipynb_checkpoints/**
+*.tsbuildinfo
+.env*
+canva-app/**

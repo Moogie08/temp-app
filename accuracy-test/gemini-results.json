@@ -1,0 +1,132 @@
+{
+  "startedAt": "2026-10-22T00:08:05.597Z",
+  "requestedModel": "gemini-3.5-flash",
+  "workbookSHA256": "a3d392b69884d2f42a2db87d9c8b7e1982e5cc79cd327aaea3d0e7b400c04c7f",
+  "normalizedDataSHA256": "e0dbbd3d93323caa6aeed0d251fece2720ec0d66ffcece7f39cac3932977a84b",
+  "method": "Six independent, fresh-context API calls, four questions per call. Raw workbook rows supplied; executive summary and expected answers withheld. No code execution tools, fallback model, retries, or precomputed aggregates supplied. This measures standalone model reasoning, not the current website data integration.",
+  "batches": [
+    {
+      "group": "Daily totals",
+      "ids": [
+        "D01",
+        "D02",
+        "D03",
+        "D04"
+      ],
+      "promptSHA256": "27aae604bfdc389198edcd7d200f24f7f07d0b7d613e1a5ee637b6d0e62c40e4",
+      "inputCharacters": 10332,
+      "httpStatus": 503,
+      "durationMs": 13776,
+      "error": "UNAVAILABLE"
+    },
+    {
+      "group": "Monthly analysis",
+      "ids": [
+        "M01",
+        "M02",
+        "M03",
+        "M04"
+      ],
+      "promptSHA256": "13f3429e2da6888b9fee86eba3c8817e4a3caf95def979050a7f55bebec5d96b",
+      "inputCharacters": 10420,
+      "httpStatus": 503,
+      "durationMs": 11292,
+      "error": "UNAVAILABLE"
+    },
+    {
+      "group": "Digital performance",
+      "ids": [
+        "E01",
+        "E02",
+        "E03",
+        "E04"
+      ],
+      "promptSHA256": "5a91d5211310b782d41834c124e0342faab7dd04884e19a5edbaa82b2756e9f1",
+      "inputCharacters": 10280,
+      "httpStatus": 503,
+      "durationMs": 3937,
+      "error": "UNAVAILABLE"
+    },
+    {
+      "group": "Marketing returns",
+      "ids": [
+        "R01",
+        "R02",
+        "R03",
+        "R04"
+      ],
+      "promptSHA256": "a58a762d35e2be38dd519b57ad048ac0b7e2fb1444acceae8984438cb0b6aa7a",
+      "inputCharacters": 10490,
+      "httpStatus": 503,
+      "durationMs": 1691,
+      "error": "UNAVAILABLE"
+    },
+    {
+      "group": "Missing data and limits",
+      "ids": [
+        "L01",
+        "L02",
+        "L03",
+        "L04"
+      ],
+      "promptSHA256": "4239bb10a136080d4c7fa46006cb1140b44bba4d5ba99086ae60dd9b726900f1",
+      "inputCharacters": 25848,
+      "httpStatus": 503,
+      "durationMs": 2712,
+      "error": "UNAVAILABLE"
+    },
+    {
+      "group": "Coverage and interpretation",
+      "ids": [
+        "Q01",
+        "Q02",
+        "Q03",
+        "Q04"
+      ],
+      "promptSHA256": "8aaf696f46d2fea91f4fda1c0e67c85bcd3d0a8f7b4014218a1f8d1cc3c1eb6d",
+      "inputCharacters": 10553,
+      "httpStatus": 503,
+      "durationMs": 5821,
+      "error": "UNAVAILABLE"
+    }
+  ],
+  "finishedAt": "2026-10-22T00:08:44.836Z",
+  "summary": {
+    "totalChecks": 24,
+    "answeredChecks": 0,
+    "passed": 0,
+    "modelVersions": [],
+    "requestErrors": [
+      {
+        "group": "Daily totals",
+        "httpStatus": 503,
+        "error": "UNAVAILABLE"
+      },
+      {
+        "group": "Monthly analysis",
+        "httpStatus": 503,
+        "error": "UNAVAILABLE"
+      },
+      {
+        "group": "Digital performance",
+        "httpStatus": 503,
+        "error": "UNAVAILABLE"
+      },
+      {
+        "group": "Marketing returns",
+        "httpStatus": 503,
+        "error": "UNAVAILABLE"
+      },
+      {
+        "group": "Missing data and limits",
+        "httpStatus": 503,
+        "error": "UNAVAILABLE"
+      },
+      {
+        "group": "Coverage and interpretation",
+        "httpStatus": 503,
+        "error": "UNAVAILABLE"
+      }
+    ]
+  }
+}

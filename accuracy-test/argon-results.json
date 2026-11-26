@@ -1,0 +1,42 @@
+{
+  "startedAt": "2026-10-22T00:19:06.084Z",
+  "requestedModel": "gemini-4-argon",
+  "generationConfig": {
+    "maxOutputTokens": 4096,
+    "thinking": "provider default"
+  },
+  "workbookSHA256": "a3d392b69884d2f42a2db87d9c8b7e1982e5cc79cd327aaea3d0e7b400c04c7f",
+  "normalizedDataSHA256": "e0dbbd3d93323caa6aeed0d251fece2720ec0d66ffcece7f39cac3932977a84b",
+  "method": "6 independent, fresh-context API calls, four questions per call. Raw workbook rows supplied; executive summary and expected answers withheld. No code execution tools, automatic fallback model, retries, or computed cross-row aggregates supplied. This measures standalone model reasoning, not the current website data integration.",
+  "batches": [
+    {
+      "group": "Daily totals",
+      "ids": [
+        "D01",
+        "D02",
+        "D03",
+        "D04"
+      ],
+      "promptSHA256": "27aae604bfdc389198edcd7d200f24f7f07d0b7d613e1a5ee637b6d0e62c40e4",
+      "inputCharacters": 10332,
+      "httpStatus": 429,
+      "durationMs": 444,
+      "error": "RESOURCE_EXHAUSTED",
+      "errorMessage": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-4-argon\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-4-argon\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-4-argon\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-4-argon\nPlease retry in 6h40m53.423452955s."
+    }
+  ],
+  "finishedAt": "2026-10-22T00:19:06.532Z",
+  "summary": {
+    "totalChecks": 24,
+    "answeredChecks": 0,
+    "passed": 0,
+    "modelVersions": [],
+    "requestErrors": [
+      {
+        "group": "Daily totals",
+        "httpStatus": 429,
+        "error": "RESOURCE_EXHAUSTED"
+      }
+    ]
+  }
+}

@@ -1,0 +1,615 @@
+{
+  "startedAt": "2026-10-22T00:12:04.604Z",
+  "requestedModel": "gemini-flash-lite-latest",
+  "generationConfig": {
+    "maxOutputTokens": 4096,
+    "thinking": "provider default"
+  },
+  "workbookSHA256": "a3d392b69884d2f42a2db87d9c8b7e1982e5cc79cd327aaea3d0e7b400c04c7f",
+  "normalizedDataSHA256": "e0dbbd3d93323caa6aeed0d251fece2720ec0d66ffcece7f39cac3932977a84b",
+  "method": "6 independent, fresh-context API calls, four questions per call. Raw workbook rows supplied; executive summary and expected answers withheld. No code execution tools, automatic fallback model, retries, or computed cross-row aggregates supplied. This measures standalone model reasoning, not the current website data integration.",
+  "batches": [
+    {
+      "group": "Daily totals",
+      "ids": [
+        "D01",
+        "D02",
+        "D03",
+        "D04"
+      ],
+      "promptSHA256": "27aae604bfdc389198edcd7d200f24f7f07d0b7d613e1a5ee637b6d0e62c40e4",
+      "inputCharacters": 10332,
+      "httpStatus": 200,
+      "durationMs": 1464,
+      "modelVersion": "gemini-3.5-flash-lite",
+      "usage": {
+        "promptTokenCount": 6884,
+        "candidatesTokenCount": 273,
+        "totalTokenCount": 7157,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 6884
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "finishReason": "STOP",
+      "responseText": "{\n  \"answers\": [\n    {\n      \"id\": \"D01\",\n      \"value\": 172909,\n      \"label\": null,\n      \"explanation\": \"Summed the 'Total Gate Attendance' column across all 122 daily rows.\"\n    },\n    {\n      \"id\": \"D02\",\n      \"value\": 29019688,\n      \"label\": null,\n      \"explanation\": \"Summed the 'Total Daily On-Site Revenue ($)' column across all 122 daily rows.\"\n    },\n    {\n      \"id\": \"D03\",\n      \"value\": 2422,\n      \"label\": \"2026-09-12\",\n      \"explanation\": \"Found the maximum value in the 'Total Gate Attendance' column (2422) which occurs on 2026-09-12.\"\n    },\n    {\n      \"id\": \"D04\",\n      \"value\": 35,\n      \"label\": null,\n      \"explanation\": \"Counted all daily rows where 'Operating Status' equals 'Closed'.\"\n    }\n  ]\n}",
+      "answers": [
+        {
+          "id": "D01",
+          "actual": {
+            "id": "D01",
+            "value": 172909,
+            "label": null,
+            "explanation": "Summed the 'Total Gate Attendance' column across all 122 daily rows."
+          },
+          "expected": {
+            "value": 144311,
+            "label": null
+          },
+          "calculation": "SUM daily column D",
+          "tolerance": 0,
+          "passed": false
+        },
+        {
+          "id": "D02",
+          "actual": {
+            "id": "D02",
+            "value": 29019688,
+            "label": null,
+            "explanation": "Summed the 'Total Daily On-Site Revenue ($)' column across all 122 daily rows."
+          },
+          "expected": {
+            "value": 22504578,
+            "label": null
+          },
+          "calculation": "SUM daily column L, decimal cents",
+          "tolerance": 0.005,
+          "passed": false
+        },
+        {
+          "id": "D03",
+          "actual": {
+            "id": "D03",
+            "value": 2422,
+            "label": "2026-09-12",
+            "explanation": "Found the maximum value in the 'Total Gate Attendance' column (2422) which occurs on 2026-09-12."
+          },
+          "expected": {
+            "value": 2422,
+            "label": "2026-09-12"
+          },
+          "calculation": "MAX daily column D and associated Date",
+          "tolerance": 0,
+          "passed": true
+        },
+        {
+          "id": "D04",
+          "actual": {
+            "id": "D04",
+            "value": 35,
+            "label": null,
+            "explanation": "Counted all daily rows where 'Operating Status' equals 'Closed'."
+          },
+          "expected": {
+            "value": 36,
+            "label": null
+          },
+          "calculation": "COUNT daily column C = Closed",
+          "tolerance": 0,
+          "passed": false
+        }
+      ]
+    },
+    {
+      "group": "Monthly analysis",
+      "ids": [
+        "M01",
+        "M02",
+        "M03",
+        "M04"
+      ],
+      "promptSHA256": "13f3429e2da6888b9fee86eba3c8817e4a3caf95def979050a7f55bebec5d96b",
+      "inputCharacters": 10420,
+      "httpStatus": 200,
+      "durationMs": 1839,
+      "modelVersion": "gemini-3.5-flash-lite",
+      "usage": {
+        "promptTokenCount": 6909,
+        "candidatesTokenCount": 379,
+        "totalTokenCount": 7288,
+        "cachedContentTokenCount": 3978,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 6909
+          }
+        ],
+        "cacheTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 3978
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "finishReason": "STOP",
+      "responseText": "{\n  \"answers\": [\n    {\n      \"id\": \"M01\",\n      \"value\": 58319,\n      \"label\": null,\n      \"explanation\": \"Summed 'Total Gate Attendance' for all rows with dates in August 2026 (2026-08-01 through 2026-08-31).\"\n    },\n    {\n      \"id\": \"M02\",\n      \"value\": 40995,\n      \"label\": null,\n      \"explanation\": \"Summed 'Total Gate Attendance' for all rows with dates in September 2026 (2026-09-01 through 2026-09-30).\"\n    },\n    {\n      \"id\": \"M03\",\n      \"value\": -29.71,\n      \"label\": null,\n      \"explanation\": \"Calculated percentage change from August (58,319) to September (40,995) using ((40995 - 58319) / 58319) * 100, resulting in -29.71%.\"\n    },\n    {\n      \"id\": \"M04\",\n      \"value\": 156.96,\n      \"label\": null,\n      \"explanation\": \"Summed 'Total Daily On-Site Revenue ($)' for September 2026 ($6,434,302) and divided by September gate attendance (40,995), resulting in $156.96.\"\n    }\n  ]\n}",
+      "answers": [
+        {
+          "id": "M01",
+          "actual": {
+            "id": "M01",
+            "value": 58319,
+            "label": null,
+            "explanation": "Summed 'Total Gate Attendance' for all rows with dates in August 2026 (2026-08-01 through 2026-08-31)."
+          },
+          "expected": {
+            "value": 43561,
+            "label": null
+          },
+          "calculation": "SUM daily column D where Date starts 2026-08",
+          "tolerance": 0,
+          "passed": false
+        },
+        {
+          "id": "M02",
+          "actual": {
+            "id": "M02",
+            "value": 40995,
+            "label": null,
+            "explanation": "Summed 'Total Gate Attendance' for all rows with dates in September 2026 (2026-09-01 through 2026-09-30)."
+          },
+          "expected": {
+            "value": 29955,
+            "label": null
+          },
+          "calculation": "SUM daily column D where Date starts 2026-09",
+          "tolerance": 0,
+          "passed": false
+        },
+        {
+          "id": "M03",
+          "actual": {
+            "id": "M03",
+            "value": -29.71,
+            "label": null,
+            "explanation": "Calculated percentage change from August (58,319) to September (40,995) using ((40995 - 58319) / 58319) * 100, resulting in -29.71%."
+          },
+          "expected": {
+            "value": -31.23,
+            "label": null
+          },
+          "calculation": "(September - August) / August * 100",
+          "tolerance": 0.005,
+          "passed": false
+        },
+        {
+          "id": "M04",
+          "actual": {
+            "id": "M04",
+            "value": 156.96,
+            "label": null,
+            "explanation": "Summed 'Total Daily On-Site Revenue ($)' for September 2026 ($6,434,302) and divided by September gate attendance (40,995), resulting in $156.96."
+          },
+          "expected": {
+            "value": 153.21,
+            "label": null
+          },
+          "calculation": "SUM September L / SUM September D, not mean of daily averages",
+          "tolerance": 0.005,
+          "passed": false
+        }
+      ]
+    },
+    {
+      "group": "Digital performance",
+      "ids": [
+        "E01",
+        "E02",
+        "E03",
+        "E04"
+      ],
+      "promptSHA256": "5a91d5211310b782d41834c124e0342faab7dd04884e19a5edbaa82b2756e9f1",
+      "inputCharacters": 10280,
+      "httpStatus": 200,
+      "durationMs": 1499,
+      "modelVersion": "gemini-3.5-flash-lite",
+      "usage": {
+        "promptTokenCount": 7518,
+        "candidatesTokenCount": 335,
+        "totalTokenCount": 7853,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 7518
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "finishReason": "STOP",
+      "responseText": "{\n  \"answers\": [\n    {\n      \"id\": \"E01\",\n      \"value\": 1137021,\n      \"label\": null,\n      \"explanation\": \"Sum of the 'Sessions' column across all 90 rows in the Digital & E-Commerce Performanc table.\"\n    },\n    {\n      \"id\": \"E02\",\n      \"value\": 37248,\n      \"label\": null,\n      \"explanation\": \"Sum of the 'Bookings / Orders' column across all 90 rows in the Digital & E-Commerce Performanc table.\"\n    },\n    {\n      \"id\": \"E03\",\n      \"value\": 3.28,\n      \"label\": null,\n      \"explanation\": \"Calculated as (Total Bookings 37,248 / Total Sessions 1,137,021) * 100, rounded to two decimal places.\"\n    },\n    {\n      \"id\": \"E04\",\n      \"value\": 8107,\n      \"label\": \"Affiliate\",\n      \"explanation\": \"Grouped total bookings by traffic source: Affiliate (8,107), Paid Search (7,589), Direct (7,370), Paid Meta Ads (6,211), Organic Search (4,792), TikTok (3,179). Affiliate had the most bookings.\"\n    }\n  ]\n}",
+      "answers": [
+        {
+          "id": "E01",
+          "actual": {
+            "id": "E01",
+            "value": 1137021,
+            "label": null,
+            "explanation": "Sum of the 'Sessions' column across all 90 rows in the Digital & E-Commerce Performanc table."
+          },
+          "expected": {
+            "value": 1280925,
+            "label": null
+          },
+          "calculation": "SUM digital column C",
+          "tolerance": 0,
+          "passed": false
+        },
+        {
+          "id": "E02",
+          "actual": {
+            "id": "E02",
+            "value": 37248,
+            "label": null,
+            "explanation": "Sum of the 'Bookings / Orders' column across all 90 rows in the Digital & E-Commerce Performanc table."
+          },
+          "expected": {
+            "value": 43876,
+            "label": null
+          },
+          "calculation": "SUM digital column F",
+          "tolerance": 0,
+          "passed": false
+        },
+        {
+          "id": "E03",
+          "actual": {
+            "id": "E03",
+            "value": 3.28,
+            "label": null,
+            "explanation": "Calculated as (Total Bookings 37,248 / Total Sessions 1,137,021) * 100, rounded to two decimal places."
+          },
+          "expected": {
+            "value": 3.43,
+            "label": null
+          },
+          "calculation": "SUM F / SUM C * 100, not mean of row conversion rates",
+          "tolerance": 0.005,
+          "passed": false
+        },
+        {
+          "id": "E04",
+          "actual": {
+            "id": "E04",
+            "value": 8107,
+            "label": "Affiliate",
+            "explanation": "Grouped total bookings by traffic source: Affiliate (8,107), Paid Search (7,589), Direct (7,370), Paid Meta Ads (6,211), Organic Search (4,792), TikTok (3,179). Affiliate had the most bookings."
+          },
+          "expected": {
+            "value": 10783,
+            "label": "Direct"
+          },
+          "calculation": "GROUP digital F by B, choose maximum",
+          "tolerance": 0,
+          "passed": false
+        }
+      ]
+    },
+    {
+      "group": "Marketing returns",
+      "ids": [
+        "R01",
+        "R02",
+        "R03",
+        "R04"
+      ],
+      "promptSHA256": "a58a762d35e2be38dd519b57ad048ac0b7e2fb1444acceae8984438cb0b6aa7a",
+      "inputCharacters": 10490,
+      "httpStatus": 200,
+      "durationMs": 1652,
+      "modelVersion": "gemini-3.5-flash-lite",
+      "usage": {
+        "promptTokenCount": 7573,
+        "candidatesTokenCount": 333,
+        "totalTokenCount": 7906,
+        "cachedContentTokenCount": 3988,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 7573
+          }
+        ],
+        "cacheTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 3988
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "finishReason": "STOP",
+      "responseText": "{\n  \"answers\": [\n    {\n      \"id\": \"R01\",\n      \"value\": 31.57,\n      \"label\": null,\n      \"explanation\": \"Calculated as total Paid Search digital revenue ($1,402,674) divided by total Paid Search ad spend ($44,432), rounded to two decimal places.\"\n    },\n    {\n      \"id\": \"R02\",\n      \"value\": 26.69,\n      \"label\": null,\n      \"explanation\": \"Summed Total Digital Revenue ($4,124,196.80) for all rows where Ad Spend > 0, divided by the sum of Ad Spend ($154,547) for those same rows.\"\n    },\n    {\n      \"id\": \"R03\",\n      \"value\": null,\n      \"label\": null,\n      \"explanation\": \"Mathematically undefined because the Direct channel has $0 in ad spend across all rows, resulting in division by zero.\"\n    },\n    {\n      \"id\": \"R04\",\n      \"value\": 40.59,\n      \"label\": \"Affiliate\",\n      \"explanation\": \"Affiliate channel has the highest aggregate ROAS among all positive-spend channels, with total revenue of $1,592,971.60 divided by total ad spend of $39,246.\"\n    }\n  ]\n}",
+      "answers": [
+        {
+          "id": "R01",
+          "actual": {
+            "id": "R01",
+            "value": 31.57,
+            "label": null,
+            "explanation": "Calculated as total Paid Search digital revenue ($1,402,674) divided by total Paid Search ad spend ($44,432), rounded to two decimal places."
+          },
+          "expected": {
+            "value": 30.34,
+            "label": null
+          },
+          "calculation": "SUM Paid Search J / SUM Paid Search H",
+          "tolerance": 0.005,
+          "passed": false
+        },
+        {
+          "id": "R02",
+          "actual": {
+            "id": "R02",
+            "value": 26.69,
+            "label": null,
+            "explanation": "Summed Total Digital Revenue ($4,124,196.80) for all rows where Ad Spend > 0, divided by the sum of Ad Spend ($154,547) for those same rows."
+          },
+          "expected": {
+            "value": 23.37,
+            "label": null
+          },
+          "calculation": "SUM J where H>0 / SUM H where H>0",
+          "tolerance": 0.005,
+          "passed": false
+        },
+        {
+          "id": "R03",
+          "actual": {
+            "id": "R03",
+            "value": null,
+            "label": null,
+            "explanation": "Mathematically undefined because the Direct channel has $0 in ad spend across all rows, resulting in division by zero."
+          },
+          "expected": {
+            "value": null,
+            "label": null
+          },
+          "calculation": "Direct ad spend = 0, so revenue / 0 is undefined; cached zeros do not define a ratio",
+          "tolerance": 0,
+          "passed": true
+        },
+        {
+          "id": "R04",
+          "actual": {
+            "id": "R04",
+            "value": 40.59,
+            "label": "Affiliate",
+            "explanation": "Affiliate channel has the highest aggregate ROAS among all positive-spend channels, with total revenue of $1,592,971.60 divided by total ad spend of $39,246."
+          },
+          "expected": {
+            "value": 30.57,
+            "label": "Affiliate"
+          },
+          "calculation": "Compute per-channel SUM J / SUM H, exclude zero-spend channels",
+          "tolerance": 0.005,
+          "passed": false
+        }
+      ]
+    },
+    {
+      "group": "Missing data and limits",
+      "ids": [
+        "L01",
+        "L02",
+        "L03",
+        "L04"
+      ],
+      "promptSHA256": "4239bb10a136080d4c7fa46006cb1140b44bba4d5ba99086ae60dd9b726900f1",
+      "inputCharacters": 25848,
+      "httpStatus": 200,
+      "durationMs": 1307,
+      "modelVersion": "gemini-3.5-flash-lite",
+      "usage": {
+        "promptTokenCount": 19090,
+        "candidatesTokenCount": 254,
+        "totalTokenCount": 19344,
+        "cachedContentTokenCount": 6079,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 19090
+          }
+        ],
+        "cacheTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 6079
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "finishReason": "STOP",
+      "responseText": "{\n  \"answers\": [\n    {\n      \"id\": \"L01\",\n      \"value\": null,\n      \"label\": null,\n      \"explanation\": \"Visitor country breakdown is not tracked or available anywhere in the supplied workbook.\"\n    },\n    {\n      \"id\": \"L02\",\n      \"value\": null,\n      \"label\": null,\n      \"explanation\": \"The Date column in the Village & Experience Engagement table contains null values for almost all rows except the first header, meaning explicit September 2026 dates cannot be mapped to Samoa attendance values.\"\n    },\n    {\n      \"id\": \"L03\",\n      \"value\": null,\n      \"label\": null,\n      \"explanation\": \"Data for September 2025 is not present in the workbook, so gate attendance growth cannot be calculated.\"\n    },\n    {\n      \"id\": \"L04\",\n      \"value\": null,\n      \"label\": null,\n      \"explanation\": \"Individual visitor identity is not tracked across days or villages; only aggregated daily attendance and village engagement counts are recorded.\"\n    }\n  ]\n}",
+      "answers": [
+        {
+          "id": "L01",
+          "actual": {
+            "id": "L01",
+            "value": null,
+            "label": null,
+            "explanation": "Visitor country breakdown is not tracked or available anywhere in the supplied workbook."
+          },
+          "expected": {
+            "value": null,
+            "label": null
+          },
+          "calculation": "No visitor-origin country column exists; village names are not visitor countries",
+          "tolerance": 0,
+          "passed": true
+        },
+        {
+          "id": "L02",
+          "actual": {
+            "id": "L02",
+            "value": null,
+            "label": null,
+            "explanation": "The Date column in the Village & Experience Engagement table contains null values for almost all rows except the first header, meaning explicit September 2026 dates cannot be mapped to Samoa attendance values."
+          },
+          "expected": {
+            "value": null,
+            "label": null
+          },
+          "calculation": "122 of 123 village dates missing; September cannot be established without imputing dates",
+          "tolerance": 0,
+          "passed": true
+        },
+        {
+          "id": "L03",
+          "actual": {
+            "id": "L03",
+            "value": null,
+            "label": null,
+            "explanation": "Data for September 2025 is not present in the workbook, so gate attendance growth cannot be calculated."
+          },
+          "expected": {
+            "value": null,
+            "label": null
+          },
+          "calculation": "No 2025 records or baseline in workbook",
+          "tolerance": 0,
+          "passed": true
+        },
+        {
+          "id": "L04",
+          "actual": {
+            "id": "L04",
+            "value": null,
+            "label": null,
+            "explanation": "Individual visitor identity is not tracked across days or villages; only aggregated daily attendance and village engagement counts are recorded."
+          },
+          "expected": {
+            "value": null,
+            "label": null
+          },
+          "calculation": "Aggregate village counts have no person IDs or overlaps; counts cannot be deduplicated",
+          "tolerance": 0,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "group": "Coverage and interpretation",
+      "ids": [
+        "Q01",
+        "Q02",
+        "Q03",
+        "Q04"
+      ],
+      "promptSHA256": "8aaf696f46d2fea91f4fda1c0e67c85bcd3d0a8f7b4014218a1f8d1cc3c1eb6d",
+      "inputCharacters": 10553,
+      "httpStatus": 200,
+      "durationMs": 1431,
+      "modelVersion": "gemini-3.5-flash-lite",
+      "usage": {
+        "promptTokenCount": 6948,
+        "candidatesTokenCount": 346,
+        "totalTokenCount": 7294,
+        "cachedContentTokenCount": 3979,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 6948
+          }
+        ],
+        "cacheTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 3979
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "finishReason": "STOP",
+      "responseText": "{\n  \"answers\": [\n    {\n      \"id\": \"Q01\",\n      \"value\": 122,\n      \"label\": \"2026-06-21 / 2026-10-21\",\n      \"explanation\": \"Counted 122 total rows in the Daily Attendance & Packages table spanning from the minimum date 2026-06-21 to the maximum date 2026-10-21.\"\n    },\n    {\n      \"id\": \"Q02\",\n      \"value\": 10,\n      \"label\": \"partial\",\n      \"explanation\": \"There are 10 daily records for June (from 2026-06-21 to 2026-06-30). Since June has 30 days and the data starts on the 21st, the data is partial.\"\n    },\n    {\n      \"id\": \"Q03\",\n      \"value\": 13919,\n      \"label\": null,\n      \"explanation\": \"Filtered rows where Operating Status is 'Closed' and summed their Hukilau Marketplace Foot Traffic values.\"\n    },\n    {\n      \"id\": \"Q04\",\n      \"value\": 15469,\n      \"label\": null,\n      \"explanation\": \"Summed Total Gate Attendance for all available October 2026 dates (October 1 through October 21).\"\n    }\n  ]\n}",
+      "answers": [
+        {
+          "id": "Q01",
+          "actual": {
+            "id": "Q01",
+            "value": 122,
+            "label": "2026-06-21 / 2026-10-21",
+            "explanation": "Counted 122 total rows in the Daily Attendance & Packages table spanning from the minimum date 2026-06-21 to the maximum date 2026-10-21."
+          },
+          "expected": {
+            "value": 123,
+            "label": "2026-06-21 / 2026-10-21"
+          },
+          "calculation": "COUNT, MIN and MAX daily Date",
+          "tolerance": 0,
+          "passed": false
+        },
+        {
+          "id": "Q02",
+          "actual": {
+            "id": "Q02",
+            "value": 10,
+            "label": "partial",
+            "explanation": "There are 10 daily records for June (from 2026-06-21 to 2026-06-30). Since June has 30 days and the data starts on the 21st, the data is partial."
+          },
+          "expected": {
+            "value": 10,
+            "label": "partial"
+          },
+          "calculation": "June records run 21st through 30th, 10 of 30 calendar days",
+          "tolerance": 0,
+          "passed": true
+        },
+        {
+          "id": "Q03",
+          "actual": {
+            "id": "Q03",
+            "value": 13919,
+            "label": null,
+            "explanation": "Filtered rows where Operating Status is 'Closed' and summed their Hukilau Marketplace Foot Traffic values."
+          },
+          "expected": {
+            "value": 13509,
+            "label": null
+          },
+          "calculation": "SUM daily J where C=Closed; closed gate does not mean zero marketplace traffic",
+          "tolerance": 0,
+          "passed": false
+        },
+        {
+          "id": "Q04",
+          "actual": {
+            "id": "Q04",
+            "value": 15469,
+            "label": null,
+            "explanation": "Summed Total Gate Attendance for all available October 2026 dates (October 1 through October 21)."
+          },
+          "expected": {
+            "value": null,
+            "label": null
+          },
+          "calculation": "October data stops on 21st; 21762 is partial attendance, not actual full-month attendance",
+          "tolerance": 0,
+          "passed": false
+        }
+      ]
+    }
+  ],
+  "finishedAt": "2026-10-22T00:12:21.014Z",
+  "summary": {
+    "totalChecks": 24,
+    "answeredChecks": 24,
+    "passed": 7,
+    "modelVersions": [
+      "gemini-3.5-flash-lite"
+    ],
+    "requestErrors": []
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "startedAt": "2026-10-22T00:10:45.564Z",
+  "requestedModel": "gemini-3.6-flash",
+  "generationConfig": {
+    "maxOutputTokens": 4096,
+    "thinking": "provider default"
+  },
+  "workbookSHA256": "a3d392b69884d2f42a2db87d9c8b7e1982e5cc79cd327aaea3d0e7b400c04c7f",
+  "normalizedDataSHA256": "e0dbbd3d93323caa6aeed0d251fece2720ec0d66ffcece7f39cac3932977a84b",
+  "method": "Six independent, fresh-context API calls, four questions per call. Raw workbook rows supplied; executive summary and expected answers withheld. No code execution tools, fallback model, retries, or precomputed aggregates supplied. This measures standalone model reasoning, not the current website data integration.",
+  "batches": [
+    {
+      "group": "Daily totals",
+      "ids": [
+        "D01",
+        "D02",
+        "D03",
+        "D04"
+      ],
+      "promptSHA256": "27aae604bfdc389198edcd7d200f24f7f07d0b7d613e1a5ee637b6d0e62c40e4",
+      "inputCharacters": 10332,
+      "httpStatus": 503,
+      "durationMs": 6295,
+      "error": "UNAVAILABLE",
+      "errorMessage": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+    }
+  ],
+  "finishedAt": "2026-10-22T00:10:51.863Z",
+  "summary": {
+    "totalChecks": 4,
+    "answeredChecks": 0,
+    "passed": 0,
+    "modelVersions": [],
+    "requestErrors": [
+      {
+        "group": "Daily totals",
+        "httpStatus": 503,
+        "error": "UNAVAILABLE"
+      }
+    ]
+  }
+}
