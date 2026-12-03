@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { Settings as SettingsIcon } from "lucide-react";
+import { PanelLeftClose, PanelLeftOpen, Settings as SettingsIcon } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import ChatWorkspace from "./chat-workspace";
 import DashboardDemoLauncher from "./dashboard-demo-launcher";
@@ -69,6 +69,7 @@ export default function Home() {
   const settingsDialogRef = useRef<HTMLElement>(null);
   const settingsTriggerRef = useRef<HTMLButtonElement>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [hydrated, setHydrated] = useState(false);
   const [settings, setSettings] = useState<Settings>(defaultSettings);
 
@@ -200,16 +201,17 @@ export default function Home() {
   if (!hydrated) return <main className="session-loading" aria-busy="true"><p role="status">Loading your workspace…</p></main>;
   if (!isSignedIn) return <LoginScreen onSignIn={signIn} />;
 
-  return <div className="app-shell" data-theme={settings.appearance.theme} data-density={settings.appearance.density}>
-    <aside className={`sidebar ${mobileMenuOpen ? "sidebar-open" : ""}`}>
+  return <div className={`app-shell ${sidebarCollapsed ? "sidebar-collapsed" : ""}`} data-theme={settings.appearance.theme} data-density={settings.appearance.density}>
+    <aside id="main-sidebar" className={`sidebar ${mobileMenuOpen ? "sidebar-open" : ""}`} aria-hidden={sidebarCollapsed} inert={sidebarCollapsed || undefined}>
       <div className="sidebar-top"><Brand /><button className="mobile-close icon-button" onClick={() => setMobileMenuOpen(false)} aria-label="Close menu"><Icon name="close" /></button></div>
       <nav className="primary-nav" aria-label="Main navigation">{navItems.map((item) => <button key={item.label} className={`nav-item ${view === item.view ? "active" : ""}`} aria-current={view === item.view ? "page" : undefined} onClick={() => navigate(item.view)}><Icon name={item.icon} size={22} /><span>{item.label}</span></button>)}</nav>
       <div className="recent-section"><p className="recent-label">History</p><div className="recent-list">{recentChats.slice(0, 12).map((chat, index) => <button key={`${chat}-${index}`} className="recent-item" onClick={() => ask(chat)} title={chat}><Icon name="chat" size={18} /><span>{chat}</span></button>)}</div>{recentChats.length === 0 && <p className="history-empty">Your recent chats will appear here.</p>}</div>
       <div className="sidebar-account-wrap"><button className="sidebar-account-button" onClick={() => setUserMenuOpen(open => !open)} aria-expanded={userMenuOpen} aria-controls="profile-actions"><span className="avatar">{settings.profile.image ? <Image src={settings.profile.image} width={37} height={37} unoptimized alt="" /> : initials(settings.profile.name)}</span><span className="sidebar-account-copy"><strong>{settings.profile.name}</strong><small>Profile & settings</small></span><Icon name="chevron" size={17} /></button>{userMenuOpen && <div id="profile-actions" className="account-menu sidebar-account-menu"><strong>{settings.profile.name}</strong><button onClick={() => { setSettingsOpen(true); setUserMenuOpen(false); }}>Profile & settings</button><button onClick={signOut}>Sign out</button></div>}</div>
     </aside>
+    <button type="button" className={`sidebar-toggle ${sidebarCollapsed ? "is-collapsed" : ""}`} aria-controls="main-sidebar" aria-expanded={!sidebarCollapsed} aria-label={sidebarCollapsed ? "Show navigation" : "Hide navigation"} title={sidebarCollapsed ? "Show navigation" : "Hide navigation"} onClick={() => setSidebarCollapsed(collapsed => !collapsed)}>{sidebarCollapsed ? <PanelLeftOpen size={20} aria-hidden="true" /> : <PanelLeftClose size={20} aria-hidden="true" />}</button>
     {mobileMenuOpen && <button className="mobile-backdrop" aria-label="Close navigation" onClick={() => setMobileMenuOpen(false)} />}
     <div className="main-area">
-      <header className={`topbar ${view === "reports" ? "topbar-reports" : ""}`}><button className="mobile-menu icon-button" onClick={() => setMobileMenuOpen(true)} aria-label="Open menu"><Icon name="menu" /></button><div className="topbar-actions"><button ref={settingsTriggerRef} type="button" className="settings-trigger icon-button" aria-label="Open settings" title="Settings" onClick={() => { setSettingsOpen(true); setUserMenuOpen(false); }}><SettingsIcon size={21} aria-hidden="true" /></button></div></header>
+      <header className={`topbar ${view === "reports" ? "topbar-reports" : ""}`}><button className="mobile-menu icon-button" onClick={() => { setSidebarCollapsed(false); setMobileMenuOpen(true); }} aria-label="Open menu"><Icon name="menu" /></button><div className="topbar-actions"><button ref={settingsTriggerRef} type="button" className="settings-trigger icon-button" aria-label="Open settings" title="Settings" onClick={() => { setSettingsOpen(true); setUserMenuOpen(false); }}><SettingsIcon size={21} aria-hidden="true" /></button></div></header>
       <main className={`inner-page ${view === "chat" ? "chat-workspace-page" : ""}`}>
         {view === "chat" && <ChatWorkspace key={chatSequence} initialQuestion={activeQuestion} savedChats={savedChats} onQuestionSent={recordQuestion} onToggleSaved={toggleSaved} />}
         {view === "search" && <div className="standard-page workspace-page"><div className="inner-heading"><span className="small-eyebrow">FIND A STARTING POINT</span><h1>Search</h1><p>Search recent questions, saved chats, and popular prompts.</p></div><label className="workspace-search"><Icon name="search" size={21} /><span className="sr-only">Search chats and questions</span><input autoFocus type="search" value={searchQuery} onChange={event => setSearchQuery(event.target.value)} placeholder="Search chats and questions" /></label><div className="search-results" aria-live="polite">{searchItems.length ? searchItems.map(question => <button key={question} className="search-result" onClick={() => ask(question)}><Icon name={recentChats.includes(question) ? "chat" : "sparkles"} size={19} /><span><strong>{question}</strong><small>{recentChats.includes(question) ? "Recent chat" : savedChats.includes(question) ? "Saved question" : "Popular question"}</small></span><Icon name="arrow" size={18} /></button>) : <p className="workspace-empty">No matches. Try another search.</p>}</div></div>}
