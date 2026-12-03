@@ -1,15 +1,13 @@
 import { saveDashboardSpec } from "../../../dashboard-db";
 import { DashboardChartSpecSchema } from "../../../dashboard-spec";
 
-export const runtime = "nodejs";
-export const dynamic = "force-dynamic";
-
 const sampleSpec = {
   title: "Daily website sessions",
   chartType: "line",
-  metric: "sessions",
+  metrics: ["sessions"],
   xField: "period",
   yField: "value",
+  breakdownField: null,
   filters: [],
 } as const;
 

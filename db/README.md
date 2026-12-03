@@ -59,6 +59,13 @@ That synthetic preview is available only in development.
 
 ## Saved chart specs
 
+Chart specs support `bar`, `line`, `pie`, `kpi`, `table`, `stacked_bar`, and
+`grouped_bar`. They can select up to four metrics and an optional
+`breakdownField` (`campaign`, `channel`, `source_medium`, `source_platform`, or
+`device`). Stacked bars require one metric and a breakdown; grouped bars also
+require a breakdown. Older saved specs using a single `metric` are normalized
+to a one-item `metrics` array when read.
+
 Generated chart specs are stored separately in PostgreSQL. Apply
 `migrations/001_dashboards.sql` and set `PCC_DASHBOARDS_DATABASE_URL` for
 production chart persistence. In development, specs stay in memory when that

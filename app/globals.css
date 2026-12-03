@@ -327,16 +327,24 @@ button:focus-visible, input:focus-visible { outline: 3px solid #5a9a9d; outline-
 .chat-chart-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
 .chat-chart-heading h2 { margin: 0; font-size: 19px; font-weight: 650; letter-spacing: -.02em; }
 .chat-chart-heading p { margin: 5px 0 0; color: #817a6e; font-size: 13px; }
+.dashboard-chart-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .dashboard-chart-source { display: inline-flex; align-items: center; min-height: 28px; padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 650; letter-spacing: .01em; }
+.dashboard-chart-fetched { color: #817a6e; font-size: 11px; font-variant-numeric: tabular-nums; }
 .dashboard-chart-source.is-live { color: #28706d; background: #e8f3ef; }
 .dashboard-chart-source.is-sample { color: #805e2d; background: #f6eddd; }
 .dashboard-chart-source.is-demo { color: #805e2d; background: #f6eddd; }
 .dashboard-chart-visual { width: 100%; height: 300px; margin: 14px 0 8px; color: #394c4b; }
 .dashboard-chart-visual .recharts-cartesian-axis-tick-value, .dashboard-chart-visual .recharts-legend-item-text { fill: currentColor; }
-.dashboard-chart-table-wrap { max-width: 100%; overflow-x: auto; }
+.dashboard-chart-table-wrap { max-width: 100%; max-height: 430px; overflow: auto; }
 .dashboard-chart-details { border-top: 1px solid #eeeae2; padding-top: 11px; color: #746f65; font-size: 12px; }
 .dashboard-chart-details summary { width: fit-content; cursor: pointer; font-weight: 550; }
 .dashboard-chart-details table { margin-bottom: 4px; }
+.dashboard-kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 12px; margin: 22px 0 18px; }
+.dashboard-kpi-card { position: relative; min-width: 0; padding: 17px 18px 15px; border: 1px solid #e7dfd3; border-radius: 13px; background: linear-gradient(145deg, #fffefa, #faf6ee); }
+.dashboard-kpi-marker { display: block; width: 27px; height: 4px; margin-bottom: 13px; border-radius: 5px; }
+.dashboard-kpi-card p { margin: 0 0 7px; color: #777064; font-size: 12px; font-weight: 650; }
+.dashboard-kpi-card strong { display: block; overflow-wrap: anywhere; color: #23231f; font-size: clamp(22px, 3vw, 30px); line-height: 1.15; letter-spacing: -.035em; font-variant-numeric: tabular-nums; }
+.dashboard-kpi-card small { display: block; margin-top: 8px; color: #938a7b; font-size: 10px; }
 .dashboard-chart-empty { margin: 22px 0 5px; color: #777268; }
 .dashboard-unavailable { margin: 18px 0; padding: 14px 16px; border: 1px solid #e5d5b9; border-radius: 12px; background: #fff7e9; color: #624b2d; }
 .dashboard-unavailable p { margin: 5px 0 0; }
@@ -392,6 +400,10 @@ button:focus-visible, input:focus-visible { outline: 3px solid #5a9a9d; outline-
 .app-shell[data-theme="dark"] .chat-markdown a { color: #8ed5ce; }
 .app-shell[data-theme="dark"] .dashboard-chart-visual { color: #c5dbd5; }
 .app-shell[data-theme="dark"] .chat-chart-heading p { color: #b7b0a4; }
+.app-shell[data-theme="dark"] .dashboard-chart-fetched { color: #b7b0a4; }
+.app-shell[data-theme="dark"] .dashboard-kpi-card { border-color: #465351; background: linear-gradient(145deg, #242d2e, #202829); }
+.app-shell[data-theme="dark"] .dashboard-kpi-card strong { color: #f2eee6; }
+.app-shell[data-theme="dark"] .dashboard-kpi-card p, .app-shell[data-theme="dark"] .dashboard-kpi-card small { color: #bec4bd; }
 .app-shell[data-theme="dark"] .dashboard-chart-source.is-live { color: #b1e0d5; background: #29413c; }
 .app-shell[data-theme="dark"] .dashboard-chart-source.is-sample { color: #e6c99a; background: #463b2a; }
 .app-shell[data-theme="dark"] .dashboard-chart-source.is-demo { color: #f2ddb9; background: #403725; }
@@ -561,3 +573,26 @@ textarea:focus-visible { outline: 3px solid #5a9a9d; outline-offset: 3px; }
 .app-shell[data-theme="dark"] .chat-attachment-menu > button:hover { background: #33403f; }
 .app-shell[data-theme="dark"] .chat-attachment-menu small { color: #bec4bd; }
 .app-shell[data-theme="dark"] .chat-attachment-menu > p { border-color: #465351; color: #bec4bd; }
+
+/* Minimal midpoint handle for hiding and reopening the desktop sidebar. */
+.sidebar { transition: width .22s ease, flex-basis .22s ease, visibility 0s linear; }
+.sidebar-toggle { position: fixed; z-index: 24; top: 50dvh; left: 278px; transform: translate(-50%, -50%); display: grid; place-items: center; width: 44px; height: 72px; padding: 0; border: 0; border-radius: 12px; background: transparent; color: #71695d; box-shadow: none; transition: left .22s ease, width .16s ease, height .16s ease, border-color .18s, background .18s, color .18s; }
+.sidebar-toggle::before { content: ""; position: absolute; left: calc(50% - 1px); top: 50%; width: 2px; height: 34px; border-radius: 2px; background: #9b907f; opacity: .45; transform: translateY(-50%); transition: opacity .16s ease; }
+.sidebar-toggle svg { opacity: 0; transition: opacity .16s ease; }
+.sidebar-toggle:hover, .sidebar-toggle:focus-visible { width: 34px; height: 48px; border: 1px solid #e2dbcf; background: #fffefa; color: #865f28; box-shadow: 0 3px 12px #49381d12; }
+.sidebar-toggle:hover::before, .sidebar-toggle:focus-visible::before { opacity: 0; }
+.sidebar-toggle:hover svg, .sidebar-toggle:focus-visible svg { opacity: 1; }
+.sidebar-toggle:focus-visible { outline: 3px solid #5a9a9d; outline-offset: 3px; }
+@media (min-width: 701px) {
+  .app-shell.sidebar-collapsed .sidebar { width: 0; flex-basis: 0; border-right-width: 0; visibility: hidden; pointer-events: none; transition: width .22s ease, flex-basis .22s ease, visibility 0s linear .22s; }
+  .app-shell.sidebar-collapsed .sidebar-toggle { left: 0; transform: translateY(-50%); }
+  .app-shell.sidebar-collapsed .sidebar-toggle::before { left: 8px; }
+  .app-shell.sidebar-collapsed .sidebar-toggle:hover, .app-shell.sidebar-collapsed .sidebar-toggle:focus-visible { left: 0; }
+}
+.app-shell[data-theme="dark"] .sidebar-toggle { color: #e3e8e2; }
+.app-shell[data-theme="dark"] .sidebar-toggle::before { background: #d6d0c4; }
+.app-shell[data-theme="dark"] .sidebar-toggle:hover, .app-shell[data-theme="dark"] .sidebar-toggle:focus-visible { border-color: #465351; background: #242d2e; color: #e3e8e2; }
+.app-shell[data-theme="dark"] .sidebar-toggle:hover::before, .app-shell[data-theme="dark"] .sidebar-toggle:focus-visible::before { opacity: 0; }
+@media (max-width: 700px) {
+  .sidebar-toggle { display: none; }
+}

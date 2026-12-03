@@ -119,8 +119,10 @@ requirements with the PCC team.
 
 ## Example report route
 
-The starter attendance report is at `/reports/example-attendance`. It is a
-separate public sample route and is not protected by the demo sign-in screen.
+The example website-sessions report is at `/reports/example-attendance`. It
+uses the shared query and chart flow, is a separate public sample route, and is
+not protected by the demo sign-in screen. Its session counts do not represent
+visitor attendance.
 
 ## Settings
 
