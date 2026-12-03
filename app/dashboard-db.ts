@@ -1,6 +1,7 @@
 import { Pool } from "pg";
 import { randomUUID } from "node:crypto";
 import { DashboardChartSpecSchema, type DashboardChartSpec } from "./dashboard-spec";
+import { bigQueryLocation, getBigQueryClient } from "@/lib/bq";
 
 type PoolStore = { dashboards?: Pool };
 type DemoStore = Map<string, DashboardChartSpec>;
