@@ -91,8 +91,8 @@ to `gemini-flash-lite-latest`; it does not bypass account quota limits.
 Live charts require two PostgreSQL connection strings:
 
 - `PCC_DASHBOARDS_DATABASE_URL` can insert and read rows in the `dashboards`
-  table. Apply [`db/migrations/001_dashboards.sql`](db/migrations/001_dashboards.sql)
-  to this database.
+  table. Apply every file in [`db/migrations`](db/migrations) to this database, in
+  order.
 - `PCC_ANALYTICS_DATABASE_URL_READONLY` must use a read-only role that can only
   select from the approved `pcc_dashboard_metrics` view. Its schema and metric
   contract are documented in [`db/README.md`](db/README.md).

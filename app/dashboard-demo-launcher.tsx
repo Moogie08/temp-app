@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import DashboardChart from "./dashboard-chart";
+import PublishReport from "./publish-report";
 
 export default function DashboardDemoLauncher() {
   const [dashboardId, setDashboardId] = useState<string | null>(null);
@@ -27,6 +28,6 @@ export default function DashboardDemoLauncher() {
     <div><strong>Preview chart components</strong><p>Uses clearly labeled synthetic data. It never reads PCC data.</p></div>
     <button type="button" onClick={() => void openDemo()} disabled={loading}>{loading ? "Loading preview…" : dashboardId ? "Refresh demo preview" : "Open demo preview"}</button>
     {message && <p className="dashboard-demo-message" role="status">{message}</p>}
-    {dashboardId && <DashboardChart dashboardId={dashboardId} />}
+    {dashboardId && <div key={dashboardId}><DashboardChart dashboardId={dashboardId} /><PublishReport dashboardId={dashboardId} charts={[{ dashboardId, question: "Sample chart" }]} /></div>}
   </section>;
 }

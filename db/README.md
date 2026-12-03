@@ -64,3 +64,18 @@ Generated chart specs are stored separately in PostgreSQL. Apply
 production chart persistence. In development, specs stay in memory when that
 URL is not configured; restarting the dev server clears them. BigQuery supplies
 chart rows but does not persist chart specs.
+
+## Published reports
+
+Apply `migrations/002_reports.sql` to the same database. The **Publish** button
+under a chart in chat saves a private report, then publishes it at
+`/reports/[id]` for everyone signed in. Each publish adds a `report_versions`
+row, and the page shows the newest one. Frozen reports keep the numbers from the
+moment of publishing; others query current data when opened.
+
+Every read goes through `canRead` in `app/report-db.ts`. The signed-in person
+comes from `getCurrentUser` in `app/current-user.ts`, which returns nobody in
+production until real sign-in is connected there, so publishing is off on the
+deployed site. In development you are `demo@localhost`; set a `pcc-dev-user`
+cookie to test as someone else. Without a database URL, development reports stay
+in memory and are cleared on restart.

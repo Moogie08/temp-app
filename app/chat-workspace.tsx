@@ -6,6 +6,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Markdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import DashboardChart from "./dashboard-chart";
+import PublishReport from "./publish-report";
 import { conversationMessages, MAX_QUESTION_LENGTH, type ChatAttachment, type ChatReply, type ChatTurn } from "./chat-types";
 
 type Props = {
@@ -142,6 +143,8 @@ export default function ChatWorkspace({ initialQuestion, savedChats, onQuestionS
     if (scroller) scroller.scrollTop = scroller.scrollHeight;
   }, [turns, loading, error]);
 
+  const charts = turns.flatMap(turn => turn.reply?.dashboardId ? [{ dashboardId: turn.reply.dashboardId, question: turn.question }] : []);
+
   return <div className="chat-workspace">
     <div className="chat-scroll" ref={scrollRef}>
       {!turns.length && <div className="chat-welcome"><span className="small-eyebrow">PCC DATA ASSISTANT</span><h1>What would you like to know?</h1><p>Ask about website sessions, campaign channels, devices, and engagement.</p><div className="chat-suggestions"><p>Try asking</p>{suggestions.map(question => <button type="button" key={question} onClick={() => void send(question)}>{question}<span aria-hidden="true">→</span></button>)}</div></div>}
@@ -153,6 +156,7 @@ export default function ChatWorkspace({ initialQuestion, savedChats, onQuestionS
             <div className="chat-markdown"><Markdown skipHtml remarkPlugins={[remarkGfm]}>{turn.reply.text}</Markdown></div>
             {turn.reply.dashboardId && <DashboardChart dashboardId={turn.reply.dashboardId} />}
             {turn.reply.dashboardUnavailable && <div className="dashboard-unavailable" role="status"><strong>The chart could not be saved</strong><p>Configure BigQuery access and a dashboards database. BigQuery charts use sample-only measures.</p></div>}
+            {turn.reply.dashboardId && <PublishReport dashboardId={turn.reply.dashboardId} charts={charts} />}
             <button type="button" className="chat-save" onClick={() => onToggleSaved(turn.question)}>{savedChats.includes(turn.question) ? "✓ Saved question" : "Save question"}</button>
           </div>}
           {loading && index === turns.length - 1 && <p className="chat-thinking" role="status">Thinking<span aria-hidden="true">…</span></p>}
