@@ -88,19 +88,23 @@ For temporary model failures or slow responses, the server tries a second
 Gemini model within the same overall timeout. `GEMINI_FALLBACK_MODEL` defaults
 to `gemini-flash-lite-latest`; it does not bypass account quota limits.
 
-Live charts require two PostgreSQL connection strings:
+Live charts need two connections:
 
-- `PCC_DASHBOARDS_DATABASE_URL` can insert and read rows in the `dashboards`
-  table. Apply [`db/migrations/001_dashboards.sql`](db/migrations/001_dashboards.sql)
-  to this database.
-- `PCC_ANALYTICS_DATABASE_URL_READONLY` must use a read-only role that can only
-  select from the approved `pcc_dashboard_metrics` view. Its schema and metric
-  contract are documented in [`db/README.md`](db/README.md).
+- `PCC_DASHBOARDS_DATABASE_URL` is a PostgreSQL database that stores chart
+  specs. Apply [`db/migrations/001_dashboards.sql`](db/migrations/001_dashboards.sql)
+  to it.
+- BigQuery supplies chart rows. Locally it uses gcloud impersonation of the
+  `ai-playground-reader` service account; on Vercel it uses Workload Identity
+  Federation (`lib/bq.ts`, not yet tested on a deployment). Both setups, the metric contract,
+  and the `GCP_*` variables are documented in [`db/README.md`](db/README.md).
 
-Set both as sensitive Vercel environment variables and redeploy. The app
-validates generated chart specs with Zod and permits only the metric names in
-`app/dashboard-spec.ts`; it never executes SQL returned by the model. The data
-endpoint disables caching and the browser refreshes a chart once per minute.
+Set the variables as sensitive Vercel environment variables and redeploy. The
+app validates generated chart specs with Zod and permits only the metric names
+in `app/dashboard-spec.ts`; it never executes SQL returned by the model. Query
+results are cached on the server for one hour (`lib/data.ts`) and each chart
+shows when its data was fetched. The data endpoint itself is never cached, and
+`/api/cache/revalidate` refreshes all cached rows on demand. See
+[Chart data caching](db/README.md#chart-data-caching).
 The demo sign-in is not real access control, so connect only data approved for
 this public demo until authenticated access is added.
 

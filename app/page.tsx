@@ -120,10 +120,11 @@ export default function Home() {
       }
     };
     window.addEventListener("keydown", closeOnEscape);
+    const settingsTrigger = settingsTriggerRef.current;
     return () => {
       document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", closeOnEscape);
-      settingsTriggerRef.current?.focus();
+      settingsTrigger?.focus();
     };
   }, [settingsOpen]);
 

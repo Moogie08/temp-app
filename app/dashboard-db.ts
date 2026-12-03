@@ -1,9 +1,9 @@
 import { Pool } from "pg";
-import { BigQuery } from "@google-cloud/bigquery";
 import { randomUUID } from "node:crypto";
 import { DashboardChartSpecSchema, type DashboardChartSpec } from "./dashboard-spec";
+import { bigQueryLocation, getBigQueryClient } from "@/lib/bq";
 
-type PoolStore = { dashboards?: Pool; bigquery?: BigQuery };
+type PoolStore = { dashboards?: Pool };
 type DemoStore = Map<string, DashboardChartSpec>;
 const globalPools = globalThis as typeof globalThis & { __pccDashboardPools?: PoolStore; __pccDashboardDemoSpecs?: DemoStore };
 
@@ -36,15 +36,7 @@ function getDashboardPool(): Pool {
   return globalPools.__pccDashboardPools.dashboards;
 }
 
-function getBigQueryClient(): BigQuery {
-  const projectId = process.env.BIGQUERY_PROJECT_ID || process.env.BIGQUERY_DATA_PROJECT_ID || "pcc-marketing-analytics-prod";
-  globalPools.__pccDashboardPools ??= {};
-  const options = { projectId, location: process.env.BIGQUERY_LOCATION || "us-west3" };
-  globalPools.__pccDashboardPools.bigquery ??= new BigQuery(options);
-  return globalPools.__pccDashboardPools.bigquery;
-}
-
-function dashboardTableId(): string {
+export function dashboardTableId(): string {
   const project = process.env.BIGQUERY_DATA_PROJECT_ID || "pcc-marketing-analytics-prod";
   const dataset = process.env.BIGQUERY_DATASET || "ai_playground";
   const table = process.env.BIGQUERY_TABLE || "fact_site_session_daily";
@@ -151,7 +143,7 @@ export async function queryDashboardRows(spec: DashboardChartSpec): Promise<Dash
   const [rows] = await getBigQueryClient().query({
     query,
     params,
-    location: process.env.BIGQUERY_LOCATION || "us-west3",
+    location: bigQueryLocation(),
     maximumBytesBilled: "100000000",
   });
   return rows.map((row) => ({ x: String(row.x ?? ""), value: Number(row.value) }))

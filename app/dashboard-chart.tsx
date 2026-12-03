@@ -8,7 +8,7 @@ import {
 import type { DashboardChartSpec } from "./dashboard-spec";
 
 type Row = { x: string; value: number };
-type DashboardResponse = { spec: DashboardChartSpec; rows: Row[]; source: "demo" | "sample"; error?: string };
+type DashboardResponse = { spec: DashboardChartSpec; rows: Row[]; fetchedAt: string; source: "demo" | "sample"; error?: string };
 
 const fetcher = async (url: string): Promise<DashboardResponse> => {
   const response = await fetch(url, { cache: "no-store" });
@@ -20,6 +20,7 @@ const fetcher = async (url: string): Promise<DashboardResponse> => {
 const chartColors = ["#b9853e", "#398b8c", "#e99e54", "#84bdb4", "#bba076", "#728e9c"];
 const numberFormat = new Intl.NumberFormat("en-US", { maximumFractionDigits: 1 });
 const compactFormat = new Intl.NumberFormat("en-US", { notation: "compact", maximumFractionDigits: 1 });
+const fetchedAtFormat = new Intl.DateTimeFormat(undefined, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
 const metricLabels: Record<DashboardChartSpec["metric"], string> = {
   sessions: "Sessions",
   engaged_sessions: "Engaged sessions",
@@ -42,7 +43,7 @@ function displayField(field: DashboardChartSpec["xField"]) {
 }
 
 export default function DashboardChart({ dashboardId }: { dashboardId: string }) {
-  const { data, error, isLoading } = useSWR<DashboardResponse>(`/api/dashboards/${encodeURIComponent(dashboardId)}/data`, fetcher, { refreshInterval: 60_000, revalidateOnFocus: true });
+  const { data, error, isLoading } = useSWR<DashboardResponse>(`/api/dashboards/${encodeURIComponent(dashboardId)}/data`, fetcher, { revalidateOnFocus: true });
 
   if (isLoading) return <section className="chat-chart" aria-live="polite"><h2>Loading chart…</h2></section>;
   if (error) return <section className="chat-chart" role="alert"><h2>Chart data unavailable</h2><p>{error.message}</p></section>;
@@ -57,7 +58,7 @@ export default function DashboardChart({ dashboardId }: { dashboardId: string })
   return <section className="chat-chart" aria-labelledby={titleId}>
     <div className="chat-chart-heading">
       <div><h2 id={titleId}>{spec.title}</h2><p>{metricName} by {displayField(spec.xField).toLowerCase()}</p></div>
-      <span className={`dashboard-chart-source ${data.source === "demo" ? "is-demo" : "is-sample"}`}>{data.source === "demo" ? "Synthetic preview" : "BigQuery sample data · refreshes every minute"}</span>
+      <span className={`dashboard-chart-source ${data.source === "demo" ? "is-demo" : "is-sample"}`}>{data.source === "demo" ? "Synthetic preview" : `BigQuery sample data · as of ${fetchedAtFormat.format(new Date(data.fetchedAt))}`}</span>
     </div>
     {rows.length === 0 ? <p className="dashboard-chart-empty">No matching data was returned for this chart.</p> : <>
       <div className="dashboard-chart-visual" role="img" aria-label={`${spec.title}, ${spec.chartType} chart of ${metricName} by ${displayField(spec.xField).toLowerCase()}`}>
