@@ -107,30 +107,35 @@ Reference: https://vercel.com/docs/oidc/gcp
 
 ## Chart data caching
 
-`lib/data.ts` wraps the BigQuery query in `unstable_cache` from `next/cache`:
+`next.config.ts` enables `cacheComponents`. `lib/data.ts` caches each chart's
+BigQuery result in a `"use cache"` function:
 
-- Lifetime: one hour (`CACHE_SECONDS`), tag `bq`.
-- Key: the normalized chart spec (validated, filters sorted by field, site
-  lowercased), the data source and table, and `CACHE_KEY_VERSION`. Bump
-  `CACHE_KEY_VERSION` whenever the query builder changes what a spec returns.
-- Only rows are cached. `/api/dashboards/[id]/data` keeps `no-store` headers
-  and runs on every request, so future access checks always run first.
-- Each response includes `fetchedAt`, shown on the chart as "as of".
-- Production: entries go to Vercel's Data Cache, shared across function
-  instances and kept across deploys. No setup is needed.
-- Local: entries are stored under `.next/cache`. `next dev` doesn't always
-  cache the way production does, so check cache hits with
-  `npm run build && npm start`.
+- Lifetime: the `hours` cache profile (`cacheLife("hours")`).
+- Key: the validated chart spec and the query options (data source, project,
+  dataset, table, location). Each entry is tagged `bq` plus a hash of the
+  dataset and spec.
+- Only rows are cached. Data endpoints run on every request, so access checks
+  (for example, published reports) always run before cached rows are returned.
+- Each response includes `fetchedAt`, shown on the chart as "Fetched <time>".
+- BigQuery access goes through `getBigQueryClient()` in `lib/bq.ts`, so the
+  same code uses gcloud impersonation locally and Workload Identity Federation
+  on Vercel.
 
-To refresh every chart before the hour is up, for example after the daily GA4
-transfer, call `/api/cache/revalidate` with `Authorization: Bearer
+Caveat: `"use cache"` stores entries in memory. On Vercel each function
+instance has its own memory, so cache hits are lower than with a shared cache,
+and entries don't survive a deploy. If BigQuery query volume becomes a concern,
+switch the directive to `"use cache: remote"`, which Vercel backs with a shared
+cache.
+
+To refresh every chart before the cache lifetime ends, for example after the
+daily GA4 transfer, call `/api/cache/revalidate` with `Authorization: Bearer
 <CRON_SECRET>`. Stale rows are served while the next request refreshes them.
 The route returns 404 when `CRON_SECRET` isn't set. To schedule it, add a
 Vercel Cron job for that path; Vercel sends the header automatically.
 
-`"use cache"` was not used: on Vercel its default in-memory entries aren't
-shared between function instances, and `"use cache: remote"` requires enabling
-`cacheComponents`, which is an app-wide migration.
+Route segment configs such as `runtime`, `dynamic`, and `revalidate` aren't
+allowed with `cacheComponents`. Pages that read request data (cookies, params)
+must do so inside `<Suspense>`.
 
 ## Saved chart specs
 
@@ -146,3 +151,18 @@ Generated chart specs are stored separately in PostgreSQL. Apply
 production chart persistence. In development, specs stay in memory when that
 URL is not configured; restarting the dev server clears them. BigQuery supplies
 chart rows but does not persist chart specs.
+
+## Published reports
+
+Apply `migrations/002_reports.sql` to the same database. The **Publish** button
+under a chart in chat saves a private report, then publishes it at
+`/reports/[id]` for everyone signed in. Each publish adds a `report_versions`
+row, and the page shows the newest one. Frozen reports keep the numbers from the
+moment of publishing; others query current data when opened.
+
+Every read goes through `canRead` in `app/report-db.ts`. The signed-in person
+comes from `getCurrentUser` in `app/current-user.ts`, which returns nobody in
+production until real sign-in is connected there, so publishing is off on the
+deployed site. In development you are `demo@localhost`; set a `pcc-dev-user`
+cookie to test as someone else. Without a database URL, development reports stay
+in memory and are cleared on restart.

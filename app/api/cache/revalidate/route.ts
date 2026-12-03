@@ -2,8 +2,6 @@ import { timingSafeEqual } from "node:crypto";
 import { revalidateTag } from "next/cache";
 import { DASHBOARD_DATA_CACHE_TAG } from "@/lib/data";
 
-export const runtime = "nodejs";
-
 // Marks all cached chart rows stale, for example after the daily GA4 transfer.
 // Call with `Authorization: Bearer <CRON_SECRET>`. Vercel Cron sends this header
 // automatically when CRON_SECRET is set on the project. Without CRON_SECRET the

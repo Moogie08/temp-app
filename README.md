@@ -91,8 +91,8 @@ to `gemini-flash-lite-latest`; it does not bypass account quota limits.
 Live charts need two connections:
 
 - `PCC_DASHBOARDS_DATABASE_URL` is a PostgreSQL database that stores chart
-  specs. Apply [`db/migrations/001_dashboards.sql`](db/migrations/001_dashboards.sql)
-  to it.
+  specs and published reports. Apply every file in [`db/migrations`](db/migrations)
+  to it, in order.
 - BigQuery supplies chart rows. Locally it uses gcloud impersonation of the
   `ai-playground-reader` service account; on Vercel it uses Workload Identity
   Federation (`lib/bq.ts`, not yet tested on a deployment). Both setups, the metric contract,
