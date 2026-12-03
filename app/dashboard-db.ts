@@ -1,7 +1,6 @@
 import { Pool } from "pg";
 import { randomUUID } from "node:crypto";
 import { DashboardChartSpecSchema, type DashboardChartSpec } from "./dashboard-spec";
-import { bigQueryLocation, getBigQueryClient } from "@/lib/bq";
 
 type PoolStore = { dashboards?: Pool };
 type DemoStore = Map<string, DashboardChartSpec>;
@@ -19,7 +18,7 @@ export function dashboardDataSource(): "demo" | "sample" {
   return dashboardSampleDataEnabled() ? "sample" : "demo";
 }
 
-function dashboardSpecsInMemory(): boolean {
+export function dashboardSpecsInMemory(): boolean {
   return process.env.NODE_ENV === "development" && (!process.env.PCC_DASHBOARDS_DATABASE_URL || dashboardDemoModeEnabled());
 }
 
@@ -28,7 +27,7 @@ function demoSpecs(): DemoStore {
   return globalPools.__pccDashboardDemoSpecs;
 }
 
-function getDashboardPool(): Pool {
+export function getDashboardPool(): Pool {
   const connectionString = process.env.PCC_DASHBOARDS_DATABASE_URL;
   if (!connectionString) throw new Error("PCC_DASHBOARDS_DATABASE_URL is not configured");
   globalPools.__pccDashboardPools ??= {};

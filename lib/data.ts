@@ -1,10 +1,13 @@
 import "server-only";
 
-import { BigQuery } from "@google-cloud/bigquery";
 import { createHash } from "node:crypto";
 import { cacheLife, cacheTag } from "next/cache";
 import { DashboardChartSpecSchema, type DashboardChartSpec, type DashboardMetric } from "../app/dashboard-spec";
+import { getBigQueryClient } from "./bq";
 import { buildDashboardQuery } from "./query-builder";
+
+// Tag on every cached chart result; /api/cache/revalidate marks them all stale.
+export const DASHBOARD_DATA_CACHE_TAG = "bq";
 
 export type DashboardDataRow = {
   x: string;
@@ -20,14 +23,11 @@ export type DashboardQueryResult = {
 type QueryOptions = {
   enabled: boolean;
   demoMode: boolean;
-  clientProject: string;
   project: string;
   dataset: string;
   table: string;
   location: string;
 };
-
-let bigQueryClient: BigQuery | undefined;
 
 function queryOptions(): QueryOptions {
   const project = process.env.BIGQUERY_DATA_PROJECT_ID || "pcc-marketing-analytics-prod";
@@ -39,20 +39,11 @@ function queryOptions(): QueryOptions {
   return {
     enabled: process.env.PCC_BIGQUERY_ENABLED === "true",
     demoMode: process.env.NODE_ENV === "development" && process.env.PCC_DASHBOARD_DEMO_MODE === "true",
-    clientProject: process.env.BIGQUERY_PROJECT_ID || process.env.BIGQUERY_DATA_PROJECT_ID || "pcc-marketing-analytics-prod",
     project,
     dataset,
     table,
     location: process.env.BIGQUERY_LOCATION || "us-west3",
   };
-}
-
-function getBigQueryClient(project: string, location: string): BigQuery {
-  bigQueryClient ??= new BigQuery({
-    projectId: project,
-    location,
-  });
-  return bigQueryClient;
 }
 
 function queryDemoRows(spec: DashboardChartSpec): DashboardDataRow[] {
@@ -82,7 +73,7 @@ async function runQueryRows(spec: DashboardChartSpec, options: QueryOptions): Pr
   }
 
   const builtQuery = buildDashboardQuery(spec, options);
-  const [rows] = await getBigQueryClient(options.clientProject, options.location).query({
+  const [rows] = await getBigQueryClient().query({
     ...builtQuery,
     location: options.location,
     maximumBytesBilled: "100000000",
@@ -100,7 +91,7 @@ async function cachedQueryRows(spec: DashboardChartSpec, options: QueryOptions):
   const datasetId = options.enabled ? `${options.project}.${options.dataset}.${options.table}` : "synthetic-demo";
   const datasetHash = createHash("sha256").update(datasetId).digest("hex");
   const specHash = createHash("sha256").update(JSON.stringify(spec)).digest("hex");
-  cacheTag(`dashboard-data:${datasetHash}:${specHash}`);
+  cacheTag(DASHBOARD_DATA_CACHE_TAG, `dashboard-data:${datasetHash}:${specHash}`);
   const rows = await runQueryRows(spec, options);
   return { rows, fetchedAt: new Date().toISOString() };
 }
